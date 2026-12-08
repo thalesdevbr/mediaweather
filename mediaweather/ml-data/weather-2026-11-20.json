@@ -1,0 +1,36 @@
+[
+  {
+    "timestamp": "2026-11-20T17:45:02.784Z",
+    "weather": {
+      "temperature": 28.8,
+      "humidity": null,
+      "windSpeed": 14.4,
+      "windGusts": null,
+      "apparentTemperature": 28.8,
+      "precipitation": null,
+      "weatherCode": 1,
+      "condition": "Principalmente limpo",
+      "time": "2026-11-20T14:45"
+    },
+    "riskAssessment": {
+      "riskScore": 10,
+      "riskLevel": "LOW",
+      "factors": [
+        "Very high UV index (9) - sun protection essential"
+      ],
+      "recommendation": "SAFE: Good conditions for most outdoor activities."
+    },
+    "location": {
+      "region": "Rio de Janeiro",
+      "zone": "South Coast",
+      "latitude": -22.9068,
+      "longitude": -43.1729,
+      "activities": [
+        "Beach",
+        "Hiking",
+        "Water Sports"
+      ],
+      "description": "City beaches and iconic coastal neighborhoods"
+    }
+  }
+]

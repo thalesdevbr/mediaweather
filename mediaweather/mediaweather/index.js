@@ -39,7 +39,7 @@ app.use('/api/reports', reportRoutes);
 // const apiAccuracyTracker = require('./lib/apiAccuracyTracker');
 
 const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
+app.listen(PORT, '0.0.0.0', () => {
   console.log(`MediaWeather API rodando na porta ${PORT}`);
   console.log(`Endpoints disponíveis:`);
   console.log(`  GET /api/weather?region=<region> - Dados meteorológicos atuais`);

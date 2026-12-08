@@ -286,12 +286,24 @@ async function getWeatherData(region = 'Rio de Janeiro') {
             setImmediate(async () => {
                 try {
                     const apiAccuracyTracker = require('./lib/apiAccuracyTracker');
+                    const bestApiSelector = require('./lib/bestApiSelector');
                     const evaluation = {
                         openMeteo: apiAccuracyTracker.evaluateApiAccuracy(openMeteoParsed, avg.current, apiAccuracyTracker.DEFAULT_TOLERANCES),
                         weatherApi: apiAccuracyTracker.evaluateApiAccuracy(weatherApiParsed, avg.current, apiAccuracyTracker.DEFAULT_TOLERANCES),
                         average: apiAccuracyTracker.evaluateApiAccuracy(avg, avg.current, apiAccuracyTracker.DEFAULT_TOLERANCES)
                     };
-                    await apiAccuracyTracker.recordAccuracyEvaluation(region, evaluation, { source: 'getWeatherData' });
+                    // 1) Firestore (may fail if not configured)
+                    try {
+                        await apiAccuracyTracker.recordAccuracyEvaluation(region, evaluation, { source: 'getWeatherData' });
+                    } catch (firestoreErr) {
+                        console.warn('Firestore evaluation skipped:', firestoreErr.message);
+                    }
+                    // 2) Local cache for ML (always runs so model can train offline)
+                    try {
+                        bestApiSelector.recordEvaluation(region, evaluation);
+                    } catch (localErr) {
+                        console.warn('Local evaluation record skipped:', localErr.message);
+                    }
                 } catch (evalErr) {
                     console.warn('Accuracy evaluation skipped:', evalErr.message);
                 }

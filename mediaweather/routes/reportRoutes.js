@@ -117,3 +117,25 @@ router.get('/export', async (req, res) => {
 });
 
 module.exports = router;
+/** GET /api/reports/best-api?region=<region>
+ * Returns the best weather API per metric for a given region based on evaluation history
+ */
+router.get('/best-api', async (req, res) => {
+    try {
+        const { region } = req.query;
+        const regionName = region || 'Rio de Janeiro';
+        const bestApiSelector = require('../lib/bestApiSelector');
+        const result = await bestApiSelector.getBestApi(regionName);
+        res.json({
+            success: true,
+            data: result
+        });
+    } catch (error) {
+        console.error('Error getting best API:', error);
+        res.status(500).json({
+            success: false,
+            error: 'Failed to determine best API',
+            message: error.message
+        });
+    }
+});
